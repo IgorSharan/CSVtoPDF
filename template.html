@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><title>Товарный отчёт</title>
+<style>
+@page {size:A4; margin:20mm} body {font:12pt Arial,sans-serif;color:#202b39} h1 {font-size:25pt;margin:0 0 8px} p {color:#526171;margin:0 0 28px} table {width:100%;border-collapse:collapse} th,td {padding:12px 9px;border-bottom:1px solid #dce2e8;text-align:right} th {background:#e8eef5;font-size:10pt} th:first-child,td:first-child{text-align:left} tfoot td {font-weight:bold;border-top:2px solid #334b66;border-bottom:0} tr {break-inside:avoid} thead {display:table-header-group} .note {margin-top:24px;font-size:10pt}
+</style></head><body><h1>Товарный отчёт</h1><p>Перечень товаров и расчёт стоимости · RUB</p>
+<table><thead><tr><th>Товар</th><th>Цена, ₽</th><th>Кол-во</th><th>Сумма, ₽</th></tr></thead><tbody>
+{% for row in rows %}{% set product = row.product %}{% set price = row.price %}{% set qty = row.qty %}<tr><td>{{ product }}</td><td>{{ price | money }}</td><td>{{ qty }}</td><td>{{ row.amount | money }}</td></tr>{% endfor %}
+</tbody><tfoot><tr><td colspan="3">Итого</td><td>{{ total | money }}</td></tr></tfoot></table><p class="note">Сформировано автоматически из CSV · Позиций: {{ rows | length }}</p></body></html>
